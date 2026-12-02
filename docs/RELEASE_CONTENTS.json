@@ -21,7 +21,7 @@
     },
     {
       "path": "README.md",
-      "bytes": 9141
+      "bytes": 8970
     },
     {
       "path": "SECURITY.md",
@@ -37,7 +37,7 @@
     },
     {
       "path": "docs/VALIDATION.json",
-      "bytes": 2437
+      "bytes": 2363
     },
     {
       "path": "examples/config.local.json",
@@ -57,7 +57,7 @@
     },
     {
       "path": "pyproject.toml",
-      "bytes": 1190
+      "bytes": 1157
     },
     {
       "path": "skills/seafile-cold-storage/SKILL.md",
@@ -77,11 +77,11 @@
     },
     {
       "path": "src/seafile_coldstore/_restore.py",
-      "bytes": 34176
+      "bytes": 33284
     },
     {
       "path": "src/seafile_coldstore/_transfer.py",
-      "bytes": 23115
+      "bytes": 22547
     },
     {
       "path": "src/seafile_coldstore/api.py",
