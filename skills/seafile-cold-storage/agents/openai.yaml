@@ -1,0 +1,6 @@
+interface:
+  display_name: "Seafile Cold Storage"
+  short_description: "Stream verified private backups and confined restores"
+  default_prompt: "Use $seafile-cold-storage to back up an approved file or restore a verified private archive."
+policy:
+  allow_implicit_invocation: true

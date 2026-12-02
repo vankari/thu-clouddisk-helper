@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "seafile-coldstore": {
+      "command": "/absolute/path/to/venv/bin/seafile-coldstore-mcp",
+      "args": ["--config", "/private/operator-config.json"]
+    }
+  }
+}

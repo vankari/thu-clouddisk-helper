@@ -1,0 +1,14 @@
+{
+  "origin": "https://seafile.example.org",
+  "repo_id": "00000000-0000-0000-0000-000000000001",
+  "cloud_prefix": "/cold-storage",
+  "state_dir": "C:/Users/YourName/AppData/Local/SeafileColdstore/state",
+  "roots": {
+    "input": {"kind": "local", "path": "D:/ColdInput", "read": false},
+    "restored": {"kind": "local", "path": "D:/ColdRestored", "write": false}
+  },
+  "protected_paths": ["D:/ColdInput/active", "C:/Users/YourName/.ssh"],
+  "allow_backup": false,
+  "allow_restore": false,
+  "allow_private_network": false
+}

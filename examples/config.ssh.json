@@ -1,0 +1,22 @@
+{
+  "origin": "https://seafile.example.org",
+  "repo_id": "00000000-0000-0000-0000-000000000001",
+  "cloud_prefix": "/cold-storage",
+  "state_dir": "/home/operator/.local/state/seafile-coldstore",
+  "roots": {
+    "remote_input": {
+      "kind": "ssh", "ssh_target": "archive-host", "remote_root_alias": "input",
+      "remote_python": "/opt/coldstore/bin/python3", "remote_config": "/home/archive/private/coldstore.json",
+      "read": false
+    },
+    "remote_output": {
+      "kind": "ssh", "ssh_target": "archive-host", "remote_root_alias": "restored",
+      "remote_python": "/opt/coldstore/bin/python3", "remote_config": "/home/archive/private/coldstore.json",
+      "write": false
+    }
+  },
+  "protected_paths": ["/home/operator/.ssh"],
+  "allow_backup": false,
+  "allow_restore": false,
+  "allow_private_network": false
+}

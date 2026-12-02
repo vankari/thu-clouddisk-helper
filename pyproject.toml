@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=78.1.1,<83"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "seafile-coldstore-toolset"
+version = "0.1.0"
+description = "Policy-confined Seafile streaming archives, CLI, Codex skill and optional stdio MCP"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{name = "Seafile Coldstore contributors"}]
+keywords = ["seafile", "backup", "streaming", "mcp", "codex"]
+dependencies = []
+
+[project.optional-dependencies]
+mcp = ["mcp>=1.30,<2"]
+
+[project.urls]
+Repository = "https://github.com/vankari/thu-clouddisk-helper"
+Issues = "https://github.com/vankari/thu-clouddisk-helper/issues"
+Security = "https://github.com/vankari/thu-clouddisk-helper/blob/main/SECURITY.md"
+
+[project.scripts]
+seafile-coldstore = "seafile_coldstore.cli:main"
+seafile-coldstore-mcp = "seafile_coldstore.mcp_server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.data-files]
+"share/seafile-coldstore/skills/seafile-cold-storage" = ["skills/seafile-cold-storage/SKILL.md"]
+"share/seafile-coldstore/skills/seafile-cold-storage/agents" = ["skills/seafile-cold-storage/agents/openai.yaml"]

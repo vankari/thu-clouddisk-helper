@@ -1,0 +1,20 @@
+{
+  "origin": "https://seafile.example.org",
+  "repo_id": "00000000-0000-0000-0000-000000000001",
+  "cloud_prefix": "/cold-storage",
+  "state_dir": "/home/operator/.local/state/seafile-coldstore",
+  "roots": {
+    "input": {"kind": "local", "path": "/srv/cold-input", "read": false},
+    "restored": {"kind": "local", "path": "/srv/cold-restored", "write": false}
+  },
+  "protected_paths": ["/srv/cold-input/active", "/home/operator/.ssh"],
+  "allow_backup": false,
+  "allow_restore": false,
+  "allow_private_network": false,
+  "max_file_bytes": 1073741824,
+  "max_total_backup_bytes": 10737418240,
+  "max_total_restore_bytes": 10737418240,
+  "max_records": 256,
+  "operation_timeout_s": 900,
+  "min_free_bytes": 67108864
+}

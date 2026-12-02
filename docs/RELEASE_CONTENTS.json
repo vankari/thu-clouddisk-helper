@@ -1,0 +1,162 @@
+{
+  "schema_version": 1,
+  "version": "0.1.0",
+  "scope": "Explicit sanitized repository source allowlist; generated build/cache/state excluded.",
+  "files": [
+    {
+      "path": ".github/workflows/ci.yml",
+      "bytes": 748
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 242
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 1087
+    },
+    {
+      "path": "MANIFEST.in",
+      "bytes": 223
+    },
+    {
+      "path": "README.md",
+      "bytes": 8662
+    },
+    {
+      "path": "SECURITY.md",
+      "bytes": 4164
+    },
+    {
+      "path": "docs/QUICKSTART.zh-CN.md",
+      "bytes": 3770
+    },
+    {
+      "path": "docs/SECURITY_REVIEW.md",
+      "bytes": 6199
+    },
+    {
+      "path": "docs/VALIDATION.json",
+      "bytes": 1397
+    },
+    {
+      "path": "examples/config.local.json",
+      "bytes": 724
+    },
+    {
+      "path": "examples/config.ssh.json",
+      "bytes": 831
+    },
+    {
+      "path": "examples/config.windows.json",
+      "bytes": 530
+    },
+    {
+      "path": "examples/mcp.json",
+      "bytes": 188
+    },
+    {
+      "path": "pyproject.toml",
+      "bytes": 1190
+    },
+    {
+      "path": "skills/seafile-cold-storage/SKILL.md",
+      "bytes": 2932
+    },
+    {
+      "path": "skills/seafile-cold-storage/agents/openai.yaml",
+      "bytes": 282
+    },
+    {
+      "path": "src/seafile_coldstore/__init__.py",
+      "bytes": 104
+    },
+    {
+      "path": "src/seafile_coldstore/__main__.py",
+      "bytes": 48
+    },
+    {
+      "path": "src/seafile_coldstore/_restore.py",
+      "bytes": 33646
+    },
+    {
+      "path": "src/seafile_coldstore/_transfer.py",
+      "bytes": 23115
+    },
+    {
+      "path": "src/seafile_coldstore/api.py",
+      "bytes": 11279
+    },
+    {
+      "path": "src/seafile_coldstore/cli.py",
+      "bytes": 2548
+    },
+    {
+      "path": "src/seafile_coldstore/config.py",
+      "bytes": 11112
+    },
+    {
+      "path": "src/seafile_coldstore/engine.py",
+      "bytes": 18421
+    },
+    {
+      "path": "src/seafile_coldstore/errors.py",
+      "bytes": 371
+    },
+    {
+      "path": "src/seafile_coldstore/mcp_server.py",
+      "bytes": 8428
+    },
+    {
+      "path": "src/seafile_coldstore/network.py",
+      "bytes": 10891
+    },
+    {
+      "path": "src/seafile_coldstore/paths.py",
+      "bytes": 7263
+    },
+    {
+      "path": "src/seafile_coldstore/state.py",
+      "bytes": 16783
+    },
+    {
+      "path": "src/seafile_coldstore/transport.py",
+      "bytes": 8058
+    },
+    {
+      "path": "src/seafile_coldstore/worker.py",
+      "bytes": 12757
+    },
+    {
+      "path": "src/seafile_coldstore/worker_entry.py",
+      "bytes": 276
+    },
+    {
+      "path": "tests/test_adversarial_review.py",
+      "bytes": 6985
+    },
+    {
+      "path": "tests/test_cli_mcp.py",
+      "bytes": 7520
+    },
+    {
+      "path": "tests/test_independent_workflows.py",
+      "bytes": 14019
+    },
+    {
+      "path": "tests/test_network_config.py",
+      "bytes": 19223
+    },
+    {
+      "path": "tests/test_paths_state.py",
+      "bytes": 17920
+    },
+    {
+      "path": "tests/test_tls_relay.py",
+      "bytes": 11608
+    }
+  ],
+  "inventory_excludes_own_size": true,
+  "credentials_or_production_artifacts_included": false,
+  "repository": "https://github.com/vankari/thu-clouddisk-helper"
+}

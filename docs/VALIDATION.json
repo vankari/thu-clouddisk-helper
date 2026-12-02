@@ -1,0 +1,47 @@
+{
+  "review_date": "2026-12-02",
+  "timezone": "Asia/Shanghai",
+  "platform_tested": "Windows",
+  "python_tested": "3.11",
+  "tests_run": 75,
+  "passed": 71,
+  "failures": 0,
+  "errors": 0,
+  "skipped": [
+    "symlink privileges unavailable",
+    "Windows privacy relies on operator-managed ACLs",
+    "Symlink creation requires Windows developer mode/privilege",
+    "Symlink creation requires Windows developer mode/privilege"
+  ],
+  "real_official_mcp_client": true,
+  "real_tls_loopback_subprocess_relay": true,
+  "production_accounts_or_ssh_used": false,
+  "real_credentials_used": false,
+  "research_files_used": false,
+  "gpu_used": false,
+  "optional_mcp_version": "1.30.0",
+  "base_runtime_external_dependencies": 0,
+  "dependency_advisory_lookup": {
+    "tool": "pip-audit",
+    "dependencies_queried": 27,
+    "known_vulnerabilities_found": 0,
+    "point_in_time_only": true
+  },
+  "skill_validator": "PASS",
+  "static_undefined_name_check": "PASS",
+  "source_deletion_interface": false,
+  "network_listener": false,
+  "clean_wheel_install_smoke": "PASS_STDLIB_ONLY_ENVIRONMENT",
+  "public_artifact_privacy_scan": "PASS_ALLOWLIST_AND_CONTENT_SCAN",
+  "github_ci": {
+    "configured_os": [
+      "ubuntu-latest",
+      "windows-latest"
+    ],
+    "configured_python": [
+      "3.11",
+      "3.13"
+    ],
+    "executed_on_github": false
+  }
+}
