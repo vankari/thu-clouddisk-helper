@@ -42,6 +42,34 @@
       "3.11",
       "3.13"
     ],
-    "executed_on_github": false
+    "executed_on_github": true,
+    "workflow_url": "https://github.com/vankari/thu-clouddisk-helper/actions/workflows/ci.yml"
+  },
+  "record_scope": "Initial security review and subsequent publication compatibility validation.",
+  "compatibility_followup": {
+    "windows_python_311": {
+      "tests_run": 86,
+      "passed": 81,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 5
+    },
+    "windows_python_313": {
+      "python": "3.13.17",
+      "tests_run": 86,
+      "passed": 82,
+      "failures": 0,
+      "errors": 0,
+      "skipped": [
+        "symlink privileges unavailable",
+        "Windows privacy relies on operator-managed ACLs",
+        "Symlink creation requires Windows developer mode/privilege",
+        "Symlink creation requires Windows developer mode/privilege"
+      ]
+    },
+    "strict_tls_fixture_validation_enabled": true,
+    "stat_view_regressions": 11,
+    "source_change_time_protection_preserved": true,
+    "independent_security_review": "PASS within the existing local trusted-operator threat model"
   }
 }

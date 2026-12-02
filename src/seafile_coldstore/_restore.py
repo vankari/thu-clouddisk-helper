@@ -19,6 +19,7 @@ import stat
 import time
 import urllib.parse
 import uuid
+from .statview import WINDOWS, regular_stat, checked_fd_stat, own_write_close_matches
 
 CHUNK = 1024 * 1024
 MAX_INPUT = 2 * CHUNK
@@ -201,11 +202,16 @@ class DirectoryGuard:
 
     def lstat(self, leaf):
         self.check()
-        return (
+        value = (
             os.stat(leaf, dir_fd=self.dirfd, follow_symlinks=False)
             if self.dirfd is not None
             else os.lstat(self.full(leaf))
         )
+        # Persist real Windows handle ChangeTime, not path birthtime masquerading
+        # as ctime. Link-count two is expected briefly during our own commit.
+        if WINDOWS and _regular(value):
+            return regular_stat(self.full(leaf), single_link=False)
+        return value
 
     def exists(self, leaf):
         try:
@@ -223,7 +229,7 @@ class DirectoryGuard:
             else os.open(self.full(leaf), flags, 0o600)
         )
         try:
-            s = os.fstat(fd)
+            s = checked_fd_stat(self.full(leaf), fd) if WINDOWS else os.fstat(fd)
             if (
                 not _regular(s)
                 or s.st_nlink != 1
@@ -453,12 +459,14 @@ class OwnedPart:
         if hook:
             hook("before_link", self)
         self.check()
-        fp = fingerprint(os.fstat(self.handle.fileno()))
+        before_close = os.fstat(self.handle.fileno())
         self.close()
-        if fingerprint(self.g.lstat(self.part)) != fp:
+        after_close = self.g.lstat(self.part)
+        if not own_write_close_matches(before_close, after_close):
             raise RestoreFailure(
                 "PART_CHANGED", "Partial changed before no-clobber commit."
             )
+        fp = fingerprint(after_close)
         try:
             self.g.link_final(self.part)
         except FileExistsError:

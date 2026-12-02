@@ -237,10 +237,11 @@ def run(cfg, job, stream=None):
                     "SOURCE_CHANGED", "Source identity changed."
                 )
             try:
-                if (
-                    _transfer.fingerprint(os.stat(resolve_local(cfg, alias, relative)))
-                    != self.initial
-                ):
+                if {
+                    k: v
+                    for k, v in stat_source(resolve_local(cfg, alias, relative)).items()
+                    if k != "allocated"
+                } != self.initial:
                     raise _transfer.TransferFailure(
                         "SOURCE_CHANGED", "Source identity changed."
                     )

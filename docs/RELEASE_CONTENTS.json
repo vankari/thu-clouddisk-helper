@@ -33,11 +33,11 @@
     },
     {
       "path": "docs/SECURITY_REVIEW.md",
-      "bytes": 6199
+      "bytes": 7046
     },
     {
       "path": "docs/VALIDATION.json",
-      "bytes": 1397
+      "bytes": 2437
     },
     {
       "path": "examples/config.local.json",
@@ -77,7 +77,7 @@
     },
     {
       "path": "src/seafile_coldstore/_restore.py",
-      "bytes": 33646
+      "bytes": 34176
     },
     {
       "path": "src/seafile_coldstore/_transfer.py",
@@ -93,7 +93,7 @@
     },
     {
       "path": "src/seafile_coldstore/config.py",
-      "bytes": 11112
+      "bytes": 11445
     },
     {
       "path": "src/seafile_coldstore/engine.py",
@@ -113,11 +113,15 @@
     },
     {
       "path": "src/seafile_coldstore/paths.py",
-      "bytes": 7263
+      "bytes": 7345
     },
     {
       "path": "src/seafile_coldstore/state.py",
       "bytes": 16783
+    },
+    {
+      "path": "src/seafile_coldstore/statview.py",
+      "bytes": 3585
     },
     {
       "path": "src/seafile_coldstore/transport.py",
@@ -125,7 +129,7 @@
     },
     {
       "path": "src/seafile_coldstore/worker.py",
-      "bytes": 12757
+      "bytes": 12803
     },
     {
       "path": "src/seafile_coldstore/worker_entry.py",
@@ -150,6 +154,10 @@
     {
       "path": "tests/test_paths_state.py",
       "bytes": 17920
+    },
+    {
+      "path": "tests/test_statview.py",
+      "bytes": 7088
     },
     {
       "path": "tests/test_tls_relay.py",

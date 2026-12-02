@@ -48,6 +48,18 @@ secrets, SSH identities, private library IDs and research artifacts are excluded
 
 ## Remaining boundaries
 
+Publication CI exposed two additional compatibility cases. Ephemeral relay test
+certificates now include the standard CA/server extensions and enable strict
+X.509 checks on older Python versions too. Windows metadata checks also account
+for CPython's distinct path-ctime and handle-ChangeTime views. Cross-view checks
+bind file identity and birthtime; each view retains its own full before/after
+ctime checks. Persistent source fingerprints keep real handle ChangeTime.
+Only closing our own restore write handle may establish a refreshed ChangeTime
+baseline after verifying all other identity/content metadata. New regressions
+cover same-size rewriting followed by restoration of mtime. This compatibility
+change received a separate independent security review. See the
+[upstream CPython report](https://github.com/python/cpython/issues/157671).
+
 - The local MCP host, operator policy/state, allowed directories, installed
   workers, SSH configuration and provider are trusted. This is not a public
   HTTP/multi-tenant service, and should not be converted into one without a new

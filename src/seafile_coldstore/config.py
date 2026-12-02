@@ -186,14 +186,25 @@ def load_config(path) -> Config:
             os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_BINARY", 0),
         )
         with os.fdopen(fd, "rb") as stream:
-            opened = os.fstat(stream.fileno())
+            from .statview import checked_fd_stat, same_view
+
+            try:
+                opened = checked_fd_stat(
+                    config_path, stream.fileno(), path_before=before
+                )
+            except SafeError:
+                raise SafeError("CONFIG_CHANGED") from None
             raw = stream.read(CONFIG_BYTES + 1)
-            after = os.fstat(stream.fileno())
-        fields = ("st_dev", "st_ino", "st_size", "st_mtime_ns", "st_ctime_ns")
-        if len(raw) > CONFIG_BYTES or any(
-            getattr(before, k) != getattr(opened, k)
-            or getattr(opened, k) != getattr(after, k)
-            for k in fields
+            try:
+                after = checked_fd_stat(
+                    config_path, stream.fileno(), path_before=before
+                )
+            except SafeError:
+                raise SafeError("CONFIG_CHANGED") from None
+        if (
+            len(raw) > CONFIG_BYTES
+            or not same_view(opened, after)
+            or not same_view(before, config_path.lstat())
         ):
             raise SafeError("CONFIG_CHANGED")
         data = strict_json(raw.decode("utf-8"))

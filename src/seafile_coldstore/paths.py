@@ -14,6 +14,7 @@ from pathlib import Path
 from typing import BinaryIO
 
 from .errors import SafeError
+from .statview import regular_stat, checked_fd_stat
 
 _RESERVED = {"CON", "PRN", "AUX", "NUL", "CLOCK$", "CONIN$", "CONOUT$"} | {
     prefix + digit for prefix in ("COM", "LPT") for digit in "123456789¹²³"
@@ -153,7 +154,7 @@ def stat_source(path: Path) -> dict:
     s = _plain(path)
     if not stat.S_ISREG(s.st_mode) or s.st_nlink != 1:
         raise SafeError("SOURCE_NOT_SINGLE_REGULAR_FILE")
-    return metadata(s)
+    return metadata(regular_stat(path))
 
 
 def check_source(path: Path, expected: dict) -> None:
@@ -197,7 +198,7 @@ def open_source(cfg, alias: str, relative: str) -> BinaryIO:
                 | getattr(os, "O_NOFOLLOW", 0)
                 | getattr(os, "O_NONBLOCK", 0),
             )
-        if metadata(os.fstat(fd)) != before:
+        if metadata(checked_fd_stat(path, fd)) != before:
             raise SafeError("SOURCE_CHANGED")
         for p, expected in parent_ids.items():
             s = _plain(p)
