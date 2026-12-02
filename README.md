@@ -96,6 +96,13 @@ SSH config alias, fixed remote Python, remote config and remote root alias.
 SSH uses strict known-host checks, batch public-key authentication, no agent/X11
 forwarding, no local commands, and no arbitrary worker source code.
 
+On shared HPC filesystems, `st_dev` identifies a device on one host; it is not
+a portable filesystem identifier. Create the plan on the same worker host that
+will upload and verify the file, and pin the SSH alias to that host. Do not reuse
+a producer-node fingerprint or disable device checks to resolve a mismatch.
+Have the operator review the mismatch and, when authorized, create a fresh plan
+on the selected transfer host. Same-host fingerprint checks remain strict.
+
 The local controller retains account credentials; the remote installed worker
 receives only a short-lived same-origin file capability over SSH stdin.
 Remote-to-cloud upload and cloud-to-remote restore are outbound HTTPS requests.
