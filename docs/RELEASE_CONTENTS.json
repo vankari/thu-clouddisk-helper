@@ -5,7 +5,7 @@
   "files": [
     {
       "path": ".github/workflows/ci.yml",
-      "bytes": 748
+      "bytes": 771
     },
     {
       "path": ".gitignore",
@@ -153,7 +153,7 @@
     },
     {
       "path": "tests/test_tls_relay.py",
-      "bytes": 11608
+      "bytes": 13380
     }
   ],
   "inventory_excludes_own_size": true,
